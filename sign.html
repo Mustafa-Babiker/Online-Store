@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <title>Phoinex | Authentication</title>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+  <!-- Card -->
+  <div class="w-full max-w-md bg-white rounded-xl shadow-lg p-8">
+
+    <!-- Logo -->
+    <div class="flex justify-center items-center mb-6">
+          <div class="flex items-center mb-4 md:mb-0">
+      <img   class="w-20 h-20 rounded-full" src="logo.png" alt="Logo">
+    </div>
+      <h1 class="ml-3 text-2xl font-semibold text-gray-800">Phoinex</h1>
+    </div>
+
+    <!-- ===== Register ===== -->
+    <div id="registerBox">
+      <h2 class="text-xl font-medium text-gray-900 mb-4 text-center">Create Account</h2>
+
+      <form class="space-y-4">
+        <div>
+          <label class="text-sm text-gray-600">First Name</label>
+          <input type="text" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Last Name</label>
+          <input type="text" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Email</label>
+          <input type="email" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Password</label>
+          <input type="password" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600 block mb-1">Gender</label>
+          <div class="flex gap-6 text-sm text-gray-700">
+            <label class="flex items-center gap-2">
+              <input type="radio" name="gender" class="accent-indigo-500"> Male
+            </label>
+            <label class="flex items-center gap-2">
+              <input type="radio" name="gender" class="accent-indigo-500"> Female
+            </label>
+          </div>
+        </div>
+
+        <button onclick="showLogin(event)"
+          class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded transition">
+          Register
+        </button>
+      </form>
+
+      <p class="text-sm text-center mt-4 text-gray-600">
+        Already have an account?
+        <button onclick="showLogin(event)" class="text-indigo-500 hover:underline">Login</button>
+      </p>
+    </div>
+
+    <!-- ===== Login ===== -->
+    <div id="loginBox" class="hidden">
+      <h2 class="text-xl font-medium text-gray-900 mb-4 text-center">Login</h2>
+
+      <form class="space-y-4">
+        <div>
+          <label class="text-sm text-gray-600">Email</label>
+          <input type="email" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <div>
+          <label class="text-sm text-gray-600">Password</label>
+          <input type="password" class="w-full mt-1 px-3 py-2 rounded border border-gray-300 focus:ring-2 focus:ring-indigo-500 outline-none">
+        </div>
+
+        <a href="index.html">
+          <button type="button"
+            class="w-full bg-indigo-500 hover:bg-indigo-600 text-white py-2 rounded transition">
+            Login
+          </button>
+        </a>
+      </form>
+
+      <p class="text-sm text-center mt-4 text-gray-600">
+        Don’t have an account?
+        <button onclick="showRegister(event)" class="text-indigo-500 hover:underline">Register</button>
+      </p>
+    </div>
+
+  </div>
+
+  <!-- JS -->
+  <script>
+    function showLogin(e) {
+      e.preventDefault();
+      document.getElementById("registerBox").classList.add("hidden");
+      document.getElementById("loginBox").classList.remove("hidden");
+    }
+
+    function showRegister(e) {
+      e.preventDefault();
+      document.getElementById("loginBox").classList.add("hidden");
+      document.getElementById("registerBox").classList.remove("hidden");
+    }
+  </script>
+
+</body>
+</html>
